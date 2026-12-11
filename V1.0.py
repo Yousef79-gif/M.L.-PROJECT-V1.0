@@ -35,9 +35,11 @@ x_test = scalar.fit_transform(x_test)
 model = LogisticRegression()
 model.fit(x_train , y_train)
 
-# 2. التوقع والمقارنة بعد التدريب مباشرة
+# to compare if the model understand the dataset or he memorized it only 
 y_train_pred = model.predict(x_train)
 y_test_pred = model.predict(x_test)
+
+# if the two results have a high gap it mean the model doesn't understand the dataset instead he memorized it only  
 
 print(f"Train Accuracy: {accuracy_score(y_train, y_train_pred):.2%}")
 print(f"Test Accuracy:  {accuracy_score(y_test, y_test_pred):.2%}")
