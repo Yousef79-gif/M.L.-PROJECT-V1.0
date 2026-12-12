@@ -1,5 +1,6 @@
 #Step 1: Load and Explore the dataset 
 import pandas as pd
+# to display all the columns of the dataset and we use none to put no limit for columns to display it
 pd.set_option('display.max_columns' , None)
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
@@ -21,7 +22,7 @@ print(x.shape)
 print(y.shape)
 
 x_train, x_test , y_train ,y_test = train_test_split(
-    x , y , test_size=0.2 , random_state=48
+    x , y , test_size=0.3 , random_state=48
 )
 
 print(x_train.shape , y_train.shape)
@@ -47,4 +48,3 @@ print(classification_report(y_test, y_test_pred))
 
 y_pred = model.predict(x_test)
 print(accuracy_score(y_test ,y_pred))
-
